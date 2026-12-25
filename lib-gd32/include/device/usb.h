@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef DEVICE_USB_H_
-#define DEVICE_USB_H_
+#ifndef LIB_GD32_INCLUDE_DEVICE_USB_H_
+#define LIB_GD32_INCLUDE_DEVICE_USB_H_
 
 namespace usb {
 void RcuConfig();
@@ -34,4 +34,4 @@ void VbusConfig();
 void Init();
 } // namespace usb
 
-#endif // DEVICE_USB_H_
+#endif // LIB_GD32_INCLUDE_DEVICE_USB_H_

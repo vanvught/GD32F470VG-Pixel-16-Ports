@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef USB_USBH_CONF_H_
-#define USB_USBH_CONF_H_
+#ifndef LIB_GD32_DEVICE_USB_USBH_CONF_H_
+#define LIB_GD32_DEVICE_USB_USBH_CONF_H_
 
 #ifdef __cplusplus
 #pragma GCC diagnostic push
@@ -39,4 +39,4 @@
 #define USBH_DATA_BUF_MAX_LEN     0x200
 #define USBH_CFGSET_MAX_LEN       0x200
 
-#endif // USB_USBH_CONF_H_
+#endif // LIB_GD32_DEVICE_USB_USBH_CONF_H_

@@ -30,13 +30,13 @@ extern "C" {
 #include "drv_usbd_int.h"
 }
 
-#if defined(CONFIG_USB_DEVICE_CDC)
+#ifdef CONFIG_USB_DEVICE_CDC
 extern "C" {
 #include "cdc_acm_core.h"
 }
 #endif // CONFIG_USB_DEVICE_CDC
 
-#if defined(CONFIG_USB_DEVICE_CDC)
+#ifdef CONFIG_USB_DEVICE_CDC
 usb_core_driver cdc_acm;
 #endif // CONFIG_USB_DEVICE_CDC
 
@@ -44,12 +44,12 @@ usb_core_driver cdc_acm;
 #error
 #endif // USE_USB_FS
 
-#if defined(CONFIG_USB_DEVICE_CDC)
+#ifdef CONFIG_USB_DEVICE_CDC
 void UsbInit() {
     UsbRcuConfig();
     UsbGpioConfig();
 
-#if defined(CONFIG_USB_DEVICE_CDC)
+#ifdef CONFIG_USB_DEVICE_CDC
     usbd_init(&cdc_acm, USB_CORE_ENUM_FS, &cdc_desc, &cdc_class);
 #endif // CONFIG_USB_DEVICE_CDC
 

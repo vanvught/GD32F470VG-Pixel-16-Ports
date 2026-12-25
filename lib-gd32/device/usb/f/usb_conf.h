@@ -23,15 +23,15 @@
  * THE SOFTWARE.
  */
 
-#ifndef F_USB_CONF_H_
-#define F_USB_CONF_H_
+#ifndef LIB_GD32_DEVICE_USB_F_USB_CONF_H_
+#define LIB_GD32_DEVICE_USB_F_USB_CONF_H_
 
 #include <stdint.h>
 
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wattributes"
 
-#if !defined(USE_USB_FS)
+#ifndef USE_USB_FS
 #define USE_USB_FS
 #endif // USE_USB_FS
 #define USB_FS_CORE
@@ -62,7 +62,7 @@
 #define USB_SOF_OUTPUT          0
 #define USB_LOW_POWER           0
 
-#if defined(USB_FS_CORE)
+#ifdef USB_FS_CORE
 #define USBFS_SOF_OUTPUT        0
 #define USBFS_LOW_POWER         0
 #endif // USB_FS_CORE
@@ -88,7 +88,7 @@
 #endif // USE_USB_HS
 
 /* __packed keyword used to decrease the data type alignment to 1-byte */
-#if defined(__GNUC__) /* GNU Compiler */
+#ifdef __GNUC__ /* GNU Compiler */
 #ifndef __packed
 #define __packed __attribute__((__packed__))
 #endif // __packed
@@ -96,4 +96,4 @@
 #define __packed __unaligned
 #endif // __GNUC__
 
-#endif // F_USB_CONF_H_
+#endif // LIB_GD32_DEVICE_USB_F_USB_CONF_H_

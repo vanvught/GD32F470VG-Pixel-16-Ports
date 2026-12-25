@@ -27,23 +27,23 @@
 #include <cassert>
 
 #include "gd32.h" // IWYU pragma: keep
-#include "gd32_debug.h"
+#include "../../../src/debug.h"
 
-#if defined(GD32F30X)
+#ifdef GD32F30X
 #include "usbd_conf.h" // IWYU pragma: keep
 #else
 #ifndef USE_USB_FS
 #error
 #endif // USE_USB_FS
 #endif // GD32F30X
-#if defined(USB_HOST_VBUS_GPIOx)
+#ifdef USB_HOST_VBUS_GPIOx
 void usb_mdelay(uint32_t);
 #endif // USB_HOST_VBUS_GPIOx
 
 namespace usb {
 void RcuConfig() {
-#if !defined(GD32F4XX)
-#if defined(GD32F30X)
+#ifndef GD32F4XX
+#ifdef GD32F30X
     GD32_USB_DEBUG_ENTRY();
 
     const auto kSystemClock = rcu_clock_freq_get(CK_SYS);
@@ -111,8 +111,8 @@ void RcuConfig() {
 }
 
 void GpioConfig() {
-#if defined(GPIO_INIT)
-#if defined(GD32F30X)
+#ifdef GPIO_INIT
+#ifdef GD32F30X
     GD32_USB_DEBUG_ENTRY();
     // configure usb pull-up pin
     rcu_periph_clock_enable(RCU_AHBPeriph_GPIO_PULLUP);
@@ -136,10 +136,10 @@ void GpioConfig() {
 }
 
 void VbusConfig() {
-#if defined(USB_HOST_VBUS_GPIOx)
+#ifdef USB_HOST_VBUS_GPIOx
     rcu_periph_clock_enable(USB_HOST_VBUS_RCU_GPIOx);
 
-#if defined(GPIO_INIT)
+#ifdef GPIO_INIT
     gpio_init(USB_HOST_VBUS_GPIOx, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, USB_HOST_VBUS_GPIO_PINx);
 #else
     gpio_mode_set(USB_HOST_VBUS_GPIOx, GPIO_MODE_OUTPUT, GPIO_PUPD_NONE, USB_HOST_VBUS_GPIO_PINx);
@@ -153,17 +153,14 @@ void VbusConfig() {
 }
 
 void IntrConfig() {
-#if defined(GD32F30X)
+#ifdef GD32F30X
     GD32_USB_DEBUG_ENTRY();
 
-    // 2 bits for preemption priority, 2 bits for subpriority
     nvic_priority_group_set(NVIC_PRIGROUP_PRE2_SUB2);
-    // enable the USB low priority interrupt
+    nvic_irq_disable(USBD_HP_CAN0_TX_IRQn);
     nvic_irq_enable(USBD_LP_CAN0_RX0_IRQn, 2U, 0U);
-    // enable the USB low priority interrupt
-    nvic_irq_enable(USBD_HP_CAN0_TX_IRQn, 1U, 0U);
-
-    GD32_USB_DEBUG_EXIT();
+    
+	GD32_USB_DEBUG_EXIT();
 #else
     GD32_USB_DEBUG_ENTRY();
 

@@ -32,7 +32,7 @@ extern "C" {
 #include "drv_usbh_int.h"
 }
 
-#if !defined(GD32F4XX)
+#ifndef GD32F4XX
 extern usb_core_driver usbh_core;
 usbh_host usb_host;
 #else
@@ -46,7 +46,7 @@ void Init() {
     RcuConfig();
     GpioConfig();
     VbusConfig();
-#if !defined(GD32F4XX)
+#ifndef GD32F4XX
     usbh_class_register(&usb_host, &usbh_msc);
     usbh_init(&usb_host, &usr_cb);
 #else

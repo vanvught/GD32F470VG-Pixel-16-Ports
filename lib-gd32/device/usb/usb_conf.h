@@ -23,16 +23,16 @@
  * THE SOFTWARE.
  */
 
-#ifndef USB_USB_CONF_H_
-#define USB_USB_CONF_H_
+#ifndef LIB_GD32_DEVICE_USB_USB_CONF_H_
+#define LIB_GD32_DEVICE_USB_USB_CONF_H_
 
 #include <string.h>   // IWYU pragma: keep // BUG: not included in usbh_msc_scsi.c
 #include "gd32xxxx.h" // IWYU pragma: keep
 
-#if defined(GD32H7XX)
+#ifdef GD32H7XX
 #include "h/usb_conf.h" // IWYU pragma: keep
 #else
 #include "f/usb_conf.h" // IWYU pragma: keep
 #endif // GD32H7XX
 
-#endif // USB_USB_CONF_H_
+#endif // LIB_GD32_DEVICE_USB_USB_CONF_H_

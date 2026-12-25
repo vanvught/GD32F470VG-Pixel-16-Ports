@@ -22,8 +22,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef DEVICE_USB_HOSTMSC_H_
-#define DEVICE_USB_HOSTMSC_H_
+#ifndef LIB_GD32_INCLUDE_DEVICE_USB_HOST_H_
+#define LIB_GD32_INCLUDE_DEVICE_USB_HOST_H_
 
 namespace usb::host {
 enum class Status { 
@@ -48,4 +48,4 @@ Speed get_speed();
 Class get_class();
 } // namespace usb::host
 
-#endif // DEVICE_USB_HOSTMSC_H_
+#endif // LIB_GD32_INCLUDE_DEVICE_USB_HOST_H_

@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef USB_HOST_MSC_USB_HOST_MSC_H_
-#define USB_HOST_MSC_USB_HOST_MSC_H_
+#ifndef LIB_GD32_DEVICE_USB_HOST_MSC_USB_HOST_MSC_H_
+#define LIB_GD32_DEVICE_USB_HOST_MSC_USB_HOST_MSC_H_
 
 #include <cstdint>
 
@@ -69,4 +69,4 @@ void usbh_user_unrecovered_error(); // NOLINT
 /* demo application for mass storage */
 int usbh_usr_msc_application(); // NOLINT
 
-#endif // USB_HOST_MSC_USB_HOST_MSC_H_
+#endif // LIB_GD32_DEVICE_USB_HOST_MSC_USB_HOST_MSC_H_

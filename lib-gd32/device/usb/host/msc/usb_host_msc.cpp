@@ -23,10 +23,6 @@
  * THE SOFTWARE.
  */
 
-#if defined(DEBUG_USB_HOST_MSC)
-#undef NDEBUG
-#endif // DEBUG_USB_HOST_MSC
-
 #include <cstdio>
 #include <cstdint>
 
@@ -67,12 +63,12 @@ usbh_user_cb usr_cb = {usbh_user_init,
                        usbh_user_device_not_supported,
                        usbh_user_unrecovered_error};
 
-#if defined NODE_SHOWFILE
+#ifdef NODE_SHOWFILE
 namespace showfile {
 void usb_ready();
 void usb_disconnected();
 } // namespace showfile
-#endif // defined NODE_SHOWFILE
+#endif // NODE_SHOWFILE
 
 // state machine for the USBH_USR_ApplicationState
 #define USBH_USR_FS_MOUNT 0
@@ -101,9 +97,7 @@ Class get_class() {
 void usbh_user_init() {
     if (s_status == usb::host::Status::NOT_AVAILABLE) {
         s_status = usb::host::Status::DISCONNECTED;
-#ifndef NDEBUG
         puts("USB host library started.");
-#endif // NDEBUG
     }
 }
 
@@ -125,9 +119,9 @@ void usbh_user_device_disconnected() {
     s_status = usb::host::Status::DISCONNECTED;
     puts("> Device Disconnected.");
     usbh_usr_application_state = USBH_USR_FS_MOUNT;
-#if defined NODE_SHOWFILE
+#ifdef NODE_SHOWFILE
     showfile::usb_disconnected();
-#endif // defined NODE_SHOWFILE
+#endif // NODE_SHOWFILE
 }
 
 void usbh_user_device_reset() {
@@ -141,14 +135,10 @@ void usbh_user_device_speed_detected(uint32_t device_speed) {
         puts("> High speed device detected.");
     } else if (PORT_SPEED_FULL == device_speed) {
         s_speed = usb::host::Speed::FULL;
-#ifndef NDEBUG
         puts("> Full speed device detected.");
-#endif // NDEBUG
     } else if (PORT_SPEED_LOW == device_speed) {
         s_speed = usb::host::Speed::LOW;
-#ifndef NDEBUG
         puts("> Low speed device detected.");
-#endif // NDEBUG
     } else {
         s_speed = usb::host::Speed::FAULT;
         puts("> Device Fault.");
@@ -156,10 +146,10 @@ void usbh_user_device_speed_detected(uint32_t device_speed) {
 }
 
 void usbh_user_device_desc_available(void* device_desc) {
-    auto* pDevStr = reinterpret_cast<usb_desc_dev*>(device_desc);
+    auto* dev_str = reinterpret_cast<usb_desc_dev*>(device_desc);
 
-    printf("VID: %04Xh\n", static_cast<unsigned>(pDevStr->idVendor));
-    printf("PID: %04Xh\n", static_cast<unsigned>(pDevStr->idProduct));
+    printf("VID: %04Xh\n", static_cast<unsigned>(dev_str->idVendor));
+    printf("PID: %04Xh\n", static_cast<unsigned>(dev_str->idProduct));
 }
 
 void usbh_user_device_address_assigned() {
@@ -209,16 +199,16 @@ void usbh_user_over_current_detected() {
 
 int usbh_usr_msc_application() {
     if (usbh_usr_application_state == USBH_USR_FS_MOUNT) {
-        const auto result = f_mount(&fat_fs, reinterpret_cast<const TCHAR*>(""), (BYTE)0);
+        const auto kResult = f_mount(&fat_fs, reinterpret_cast<const TCHAR*>(""), static_cast<BYTE>(0));
 
-        if (result == FR_OK) {
+        if (kResult == FR_OK) {
             s_status = usb::host::Status::READY;
             usbh_usr_application_state = USBH_USR_FS_READY;
-#if defined NODE_SHOWFILE
+#ifdef NODE_SHOWFILE
             showfile::usb_ready();
-#endif // defined NODE_SHOWFILE
+#endif // NODE_SHOWFILE
         } else {
-            printf("%sf_mount failed! %d%s\n", ansi::Colours::Fg::kRed, static_cast<int>(result), ansi::Colours::Fg::kDefault);
+            printf("%sf_mount failed! %d%s\n", ansi::Colours::Fg::kRed, static_cast<int>(kResult), ansi::Colours::Fg::kDefault);
             return -1;
         }
     }
